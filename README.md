@@ -39,6 +39,24 @@ order of preference:
 What you should not do is what the source project did: hardcode it, in three
 separate files, and commit it. See **Provenance**.
 
+## Install
+
+The repository is private, so whoever installs it needs access to
+`repo.billbert.co`.
+
+As a submodule, if you want `git pull` to bring updates:
+
+```bash
+git submodule add git@repo.billbert.co:yalt/RunSaveKit.git addons/RunSaveKit
+```
+
+Or copy the folder into `res://addons/RunSaveKit/`. There is no build step and no
+dependencies, so a plain copy works exactly as well and is easier to edit in
+place — which the porting caveats below assume you may want to.
+
+If you already committed the folder inline, `git rm -r --cached addons/RunSaveKit`
+first; `git submodule add` refuses a path that is already in the index.
+
 ## API
 
 ```csharp

@@ -41,21 +41,28 @@ separate files, and commit it. See **Provenance**.
 
 ## Install
 
-The repository is private, so whoever installs it needs access to
-`repo.billbert.co`.
-
-As a submodule, if you want `git pull` to bring updates:
-
 ```bash
-git submodule add git@repo.billbert.co:yalt/RunSaveKit.git addons/RunSaveKit
+git submodule add -b stitchability git@repo.billbert.co:yalt/RunSaveKit.git addons/RunSaveKit
 ```
 
-Or copy the folder into `res://addons/RunSaveKit/`. There is no build step and no
-dependencies, so a plain copy works exactly as well and is easier to edit in
-place — which the porting caveats below assume you may want to.
+## Wiring
 
-If you already committed the folder inline, `git rm -r --cached addons/RunSaveKit`
-first; `git submodule add` refuses a path that is already in the index.
+Then use it:
+
+```csharp
+using Godot;
+using Godot.Collections;
+using RunSaveKit;
+
+var slot = new SaveSlot("user://run_save.dat", version: 1);   // prints "[RunSaveKit] live" on first construction
+slot.Save(new Dictionary { ["wave"] = 1 });
+var result = slot.TryLoad(out var payload);
+GD.Print(result.Outcome);   // Loaded
+```
+
+Running the game prints `[RunSaveKit] live` once.
+
+There is no autoload and no setup call. The marker prints the first time a `SaveSlot` is constructed in the process.
 
 ## API
 

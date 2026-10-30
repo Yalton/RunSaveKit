@@ -21,6 +21,7 @@ namespace RunSaveKit;
 /// </remarks>
 public sealed class SaveSlot
 {
+    private static bool _liveMarkerPrinted;
     /// <summary>Key the version stamp is written under. Reserved — do not use it in a payload.</summary>
     public const string VersionKey = "__save_version";
 
@@ -53,6 +54,11 @@ public sealed class SaveSlot
         Func<int, Dictionary, Dictionary?>? migrate = null)
     {
         if (string.IsNullOrEmpty(path)) throw new ArgumentException("save path required", nameof(path));
+        if (!_liveMarkerPrinted)
+        {
+            _liveMarkerPrinted = true;
+            GD.Print("[RunSaveKit] live");
+        }
         _path = path;
         _version = version;
         _key = encryptionKey;

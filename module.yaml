@@ -14,7 +14,7 @@ entry:
   - "SaveSlot.Save"
   - "SaveSlot.TryLoad"
   - "LoadOutcome"
-liveness: "prints [RunSaveKit] live at startup"
+liveness: "[RunSaveKit] live"
 docs: README.md
 example: README.md#wiring
 test: "godot --headless --path ../RunSaveKit.demo -- --smoke"

@@ -54,10 +54,16 @@ using Godot;
 using Godot.Collections;
 using RunSaveKit;
 
-var slot = new SaveSlot("user://run_save.dat", version: 1);   // prints "[RunSaveKit] live" on first construction
-slot.Save(new Dictionary { ["wave"] = 1 });
-var result = slot.TryLoad(out var payload);
-GD.Print(result.Outcome);   // Loaded
+public partial class Main : Node
+{
+    public override void _Ready()
+    {
+        var slot = new SaveSlot("user://run_save.dat", version: 1);   // prints "[RunSaveKit] live" on first construction
+        slot.Save(new Dictionary { ["wave"] = 1 });
+        var result = slot.TryLoad(out var payload);
+        GD.Print(result.Outcome);   // Loaded
+    }
+}
 ```
 
 Running the game prints `[RunSaveKit] live` once.

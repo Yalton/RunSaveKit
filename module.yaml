@@ -7,7 +7,7 @@ replaces:
   - "save file versioning and migration"
   - "recovering from a corrupt or missing save"
   - "encrypting a save file"
-install: "git submodule add -b stitchability git@repo.billbert.co:yalt/RunSaveKit.git addons/RunSaveKit"
+install: "git submodule add git@repo.billbert.co:artifactory/RunSaveKit.git addons/RunSaveKit"
 setup: []
 entry:
   - "SaveSlot"

@@ -42,7 +42,7 @@ separate files, and commit it. See **Provenance**.
 ## Install
 
 ```bash
-git submodule add -b stitchability git@repo.billbert.co:yalt/RunSaveKit.git addons/RunSaveKit
+git submodule add git@repo.billbert.co:artifactory/RunSaveKit.git addons/RunSaveKit
 ```
 
 ## Wiring
